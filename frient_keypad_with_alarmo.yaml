@@ -283,8 +283,7 @@ actions:
               - conditions:
                   - condition: template
                     value_template:
-                      '{{ trigger.payload_json.action_code in pin_list and trigger.payload_json.action
-                      == "arm_all_zones" }}'
+                      '{{ trigger.payload_json.action == "arm_all_zones" }}'
                 sequence:
                   - action: alarm_control_panel.alarm_arm_away
                     target:
@@ -294,8 +293,7 @@ actions:
               - conditions:
                   - condition: template
                     value_template:
-                      '{{ trigger.payload_json.action_code in pin_list and trigger.payload_json.action
-                      == "arm_day_zones" }}'
+                      '{{ trigger.payload_json.action == "arm_day_zones" }}'
                 sequence:
                   - action: alarm_control_panel.alarm_arm_home
                     target:
@@ -305,8 +303,7 @@ actions:
               - conditions:
                   - condition: template
                     value_template:
-                      '{{ trigger.payload_json.action_code in pin_list and trigger.payload_json.action
-                      == "arm_night_zones" }}'
+                      '{{ trigger.payload_json.action == "arm_night_zones" }}'
                 sequence:
                   - action: alarm_control_panel.alarm_arm_night
                     target:
